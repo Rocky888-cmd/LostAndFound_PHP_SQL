@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Lost & Found Dashboard</title>
+    <link rel="stylesheet" href="css/list_style.css">
+    <link rel="stylesheet" href="css/main_layout.css">
+    <link rel="stylesheet" href="css/aside_layout.css">
+    <link rel="stylesheet" href="css/main_content.css">
+    <link rel="stylesheet" href="css/bounce_amin.css">
+
+    <link rel="stylesheet" href="css/dashboard/dashboard_section.css">
+
+    <link rel="stylesheet" href="css/dashboard/lost_section.css">
+    <link rel="stylesheet" href="css/dashboard/found_section.css">
+    <link rel="stylesheet" href="css/dashboard/all_section.css">
+    <link rel="stylesheet" href="css/dashboard/report_section.css">
+    <link rel="stylesheet" href="css/dashboard/settings_section.css">
+
+    <link rel="stylesheet" href="css/dashboard/animation.css">
+
+    <link rel="stylesheet" href="css/dashboard/modal.css">
+
+
+    <link rel="stylesheet" href="css/dashboard/graph.css">
+
+    <link rel="stylesheet" href="css/dashboard/counter_card.css">
+    <link rel="stylesheet" href="css/dashboard/media.css">
+
+    <link rel="stylesheet" href="css/dashboard/item-card.css">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+            <div class="toggle-btn" onclick="toggleSidebar()">☰</div>
+
+            <div class="sidebar-header">
+                <i class="fa-solid fa-magnifying-glass sidebar-search-icon"></i>
+                <span class="sidebar-title">Lost And Found <br>Item Portal</span>
+
+            </div>
+            <hr class="sidebar-divider">
+
+
+            <ul class="menu-list">
+
+                <!-- TOP MENU -->
+                <li class="menu-item active" onclick="showSection('home', this)">
+                    <i class="fa-solid fa-gauge-high menu-icon"></i>
+                    <span class="menu-title">Dashboard</span>
+                </li>
+
+                <li class="menu-item" onclick="showSection('lost', this)">
+                    <i class="fa-solid fa-box-open menu-icon"></i>
+                    <div class="menu-text">
+                        <span class="menu-title">Lost Items</span>
+                        <span class="menu-count1" id="aside-lostItemCount">0</span>
+                    </div>
+                </li>
+
+                <li class="menu-item" onclick="showSection('found', this)">
+                    <i class="fa-solid fa-box menu-icon"></i>
+                    <div class="menu-text">
+                        <span class="menu-title">Found Items</span>
+                        <span class="menu-count2" id="aside-foundItemCount">0</span>
+                    </div>
+                </li>
+
+                <li class="menu-item" onclick="showSection('all', this)">
+                    <i class="fa-solid fa-layer-group menu-icon"></i>
+                    <div class="menu-text">
+                        <span class="menu-title">All Items</span>
+                        <span class="menu-count3" id="aside-allItemCount">0</span>
+                    </div>
+                </li>
+
+                <li class="menu-item" onclick="showSection('reportLost', this)">
+                    <i class="fa-solid fa-circle-exclamation menu-icon"></i>
+                    <div class="menu-text">
+                        <span class="menu-title">Report Lost</span>
+                        <span class="menu-count4" id="aside-ReportLostCount">0</span>
+                    </div>
+                </li>
+
+                <li class="menu-item" onclick="showSection('reportFound', this)">
+                    <i class="fa-solid fa-flag menu-icon"></i>
+                    <div class="menu-text">
+                        <span class="menu-title">Report Found</span>
+                        <span class="menu-count5" id="aside-ReportFoundCount">0</span>
+                    </div>
+                </li>
+
+                <!-- BOTTOM MENU (STUCK) -->
+                <div class="menu-bottom">
+                    <li class="menu-item" onclick="showSection('settings', this)">
+                        <i class="fa-solid fa-gear menu-icon"></i>
+                        <span class="menu-title">Settings</span>
+                    </li>
+
+                    <li class="menu-item logout" onclick="logout()">
+                        <i class="fa-solid fa-right-from-bracket menu-icon"></i>
+                        <span class="menu-title">Log Out</span>
+                    </li>
+                </div>
+
+            </ul>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main">
+
+            <!-- DASHBOARD SECTION -->
+            <div id="home" class="section active">
+
+                <!-- DASHBOARD HEADER -->
+                <div class="dashboard-header">
+
+                    <!-- LEFT: SEARCH -->
+                    <div class="header-left">
+                        <input type="text" class="search-input" placeholder="Search the lost and found items...">
+                    </div>
+
+                    <!-- RIGHT: NOTIFICATION + PROFILE -->
+                    <div class="header-right">
+
+                        <!-- NOTIFICATION -->
+                        <div class="notification">
+                            <i class="fa-solid fa-bell bell-icon"></i>
+                            <span class="notif-count">3</span>
+                        </div>
+
+                        <!-- USER PROFILE -->
+                        <div class="profile">
+                            <img src="images/defualt/account-defualt.png" alt="User Profile">
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="home-content">
+
+                    <!-- DASHBOARD CARDS -->
+                    <div class="dashboard-cards">
+
+                        <!-- LOST ITEMS -->
+                        <div class="stat-card lost">
+
+                            <div class="card-left">
+                                <div class="card-icon1">
+                                    <i class="fa-solid fa-box-open"></i>
+                                </div>
+
+                                <div class="card-info">
+                                    <h2 id="main-cardLostCount">0</h2>
+                                    <p>Total Lost Items</p>
+                                </div>
+                            </div>
+
+                            <span class="card-percent lost" id="lostPercent">0%</span>
+                        </div>
+
+
+                        <!-- FOUND ITEMS -->
+                        <div class="stat-card found">
+
+                            <div class="card-left">
+                                <div class="card-icon2">
+                                    <i class="fa-solid fa-circle-check"></i>
+                                </div>
+
+                                <div class="card-info">
+                                    <h2 id="main-cardFoundCount">0</h2>
+                                    <p>Total Found Items</p>
+                                </div>
+                            </div>
+
+                            <span class="card-percent found" id="foundPercent">0%</span>
+                        </div>
+
+                        <!-- PENDING CLAIMS -->
+                        <div class="stat-card pending">
+                            <div class="card-left">
+                                <div class="card-icon3">
+                                    <i class="fa-solid fa-clock"></i>
+                                </div>
+
+                                <div class="card-info">
+                                    <h2 id="main-cardPendingCount">0</h2>
+                                    <p>Pending Claims</p>
+                                </div>
+                            </div>
+
+                            <span class="card-percent pending" id="pendingPercent">0%</span>
+                        </div>
+
+                        <!-- TOTAL ITEMS -->
+                        <div class="stat-card total">
+
+
+                            <div class="card-left">
+                                <div class="card-icon4">
+                                    <i class="fa-solid fa-layer-group"></i>
+                                </div>
+
+                                <div class="card-info">
+                                    <h2 id="main-cardAllCount">0</h2>
+                                    <p>Total registered items</p>
+                                </div>
+                            </div>
+
+                            <span class="card-percent all" id="allPercent">100%</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- REPORTS OVERVIEW -->
+                <div class="reports-card">
+                    <div class="reports-header">
+                        <h3>Reports Overview</h3>
+
+                        <select class="reports-filter">
+                            <option>Last 7 days</option>
+                            <option>Last 30 days</option>
+                        </select>
+                    </div>
+
+                    <canvas id="reportsChart" height="120"></canvas>
+                </div>
+
+
+            </div>
+            <!-- LOST ITEMS SECTION -->
+            <div id="lost" class="section">
+                <!-- LOST HEADER -->
+                <div class="lost-header">
+
+                    <span class="title-lost">
+                        <div>
+                            <h2>Lost Items Dashboard</h2>
+                            <p> Manage reported lost items here.</p>
+                        </div>
+                    </span>
+
+                    <!-- LEFT: SEARCH -->
+                    <div class="header-left-lost">
+                        <input type="text" class="search-input-lost" placeholder="Search the lost and found items...">
+                    </div>
+
+                    <!-- RIGHT: NOTIFICATION + PROFILE -->
+                    <div class="header-right-lost">
+
+                        <!-- NOTIFICATION -->
+                        <div class="notification-lost">
+                            <i class="fa-solid fa-bell bell-icon-lost"></i>
+                            <span class="notif-count-lost">3</span>
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+                <div class="items-counter-lost">
+                    <span class="items-label-lost">All Lost </span>
+                    <span class="items-count-lost" id="lostItemCount">0</span>
+                </div>
+
+
+                <div class="items-list" id="itemsLostList"></div>
+            </div>
+
+            <!-- FOUND ITEMS SECTION -->
+            <div id="found" class="section">
+
+                <!-- FOUND ITEMS header -->
+                <div class="found-header">
+
+                    <span class="title-found">
+                        <div>
+                            <h2>Found Items Dashboard</h2>
+                            <p> Manage reported found items here.</p>
+                        </div>
+                    </span>
+
+                    <!-- LEFT: SEARCH -->
+                    <div class="header-left-found">
+                        <input type="text" class="search-input-found" placeholder="Search the found items...">
+                    </div>
+
+                    <!-- RIGHT: NOTIFICATION + PROFILE -->
+                    <div class="header-right-found">
+
+                        <!-- NOTIFICATION -->
+                        <div class="notification-found">
+                            <i class="fa-solid fa-bell bell-icon-found"></i>
+                            <span class="notif-count-found">3</span>
+                        </div>
+
+
+                    </div>
+
+
+
+
+                </div>
+
+
+
+
+                <div class="found-content-row">
+
+                    <!-- LEFT COLUMN -->
+                    <div class="found-toolbar">
+
+                        <!-- TOP: TOOLBAR -->
+                        <div class="found-toolbar-content">
+
+
+
+                            <div class="found-toolbar-left">
+                                <span class="items-label-found">Recent Found Items</span>
+                                <span class="items-count-found" id="foundItemCount">0</span>
+                            </div>
+
+                            <div class="found-toolbar-right">
+                                <select id="foundCategoryFilter" class="category-filter">
+                                    <option value="all">All Categories</option>
+                                    <option value="Electronics">Electronics</option>
+                                    <option value="Personal Items">Personal Items</option>
+                                    <option value="Documents">Documents</option>
+                                    <option value="Clothing">Clothing</option>
+                                    <option value="Accessories">Accessories</option>
+                                    <option value="Books">Books</option>
+                                    <option value="Keys">Keys</option>
+                                    <option value="Bags">Bags</option>
+                                    <option value="Jewelry">Jewelry</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+
+
+                        </div>
+
+                        <!-- BOTTOM: LIST -->
+                        <div class="items-list-found found-list" id="itemsfoundList"></div>
+
+                    </div>
+
+                    <!-- RIGHT COLUMN -->
+                    <div class="pending-claims-panel">
+                        <h3>Pending Claims</h3>
+                        <div id="pendingClaimsList"></div>
+                    </div>
+
+                </div>
+
+
+
+
+
+
+
+
+            </div>
+
+            <!-- ALL ITEMS SECTION -->
+            <div id="all" class="section">
+
+                <!-- ALL ITEMS header -->
+                <div class="all-header">
+
+                    <span class="title-all">
+                        <div>
+                            <h2>All Items Dashboard</h2>
+                            <p> Manage reported all items here.</p>
+                        </div>
+                    </span>
+
+                    <!-- LEFT: SEARCH -->
+                    <div class="header-left-all">
+                        <input type="text" class="search-input-all" placeholder="Search the lost and found items...">
+                    </div>
+
+                    <!-- RIGHT: NOTIFICATION + PROFILE -->
+                    <div class="header-right-all">
+
+                        <!-- NOTIFICATION -->
+                        <div class="notification-all">
+                            <i class="fa-solid fa-bell bell-icon-all"></i>
+                            <span class="notif-count-all">3</span>
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+                <div class="items-counter-all">
+                    <span class="items-label-all">All Items </span>
+                    <span class="items-count-all" id="allItemsCount">0</span>
+                </div>
+
+
+                <div class="items-list" id="allitemsList"></div>
+            </div>
+
+            <!--report-->
+
+            <div id="reportLost" class="section">
+                <div class="report-card">
+                    <h2 id="formTitle">Post a Lost Item</h2>
+
+                    <!-- TYPE -->
+                    <div class="type-toggle">
+                        <button type="button" class="type-btn active" data-type="lost">Lost Item</button>
+                        <button type="button" class="type-btn" data-type="found">Found Item</button>
+                    </div>
+
+                    <input type="hidden" id="itemType" value="lost">
+
+                    <!-- ITEM TITLE -->
+                    <div class="form-group">
+                        <label>Item Title</label>
+                        <input type="text" placeholder="e.g., Black Tumbler" id="itemTitle">
+                    </div>
+
+                    <!-- CATEGORY -->
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select id="category">
+                            <option value="">Select a category</option>
+                            <option>Electronics</option>
+                            <option>Personal Items</option>
+                            <option>Documents</option>
+                            <option>Clothing</option>
+                            <option>Accessories</option>
+                            <option>Books</option>
+                            <option>Keys</option>
+                            <option>Bags</option>
+                            <option>Jewelry</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+
+                    <!-- DESCRIPTION -->
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea placeholder="Provide detailed information about the item..."
+                            id="description"></textarea>
+                    </div>
+
+                    <!-- LOCATION & DATE -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label id="locationLabel">Location</label>
+                            <input type="text" id="locationInput" placeholder="Where was it lost?">
+                        </div>
+
+                        <div class="form-group">
+                            <label id="dateLabel">Date Lost</label>
+                            <input type="date" id="dateInput">
+                        </div>
+                    </div>
+
+                    <!-- UPLOAD IMAGE -->
+                    <div class="form-group">
+                        <label>Upload Image</label>
+
+                        <div class="image-upload" id="imageUpload">
+                            <input type="file" id="itemImage" accept="image/png, image/jpeg">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                            <p>Click to upload or drag and drop</p>
+                            <span>PNG, JPG or JPEG (max. 5MB)</span>
+                        </div>
+
+                        <img id="imagePreview" class="image-preview" />
+                    </div>
+
+
+                    <!-- CONTACT -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" placeholder="Email">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Phone (optional)</label>
+                            <input type="text" placeholder="Phone">
+                        </div>
+                    </div>
+
+                    <!-- SUBMIT -->
+                    <button class="submit-btn">🚀 Publish Post</button>
+
+                </div>
+
+
+            </div>
+
+            <div id="reportFound" class="section">
+                <div class="report-card">
+                    <h2 id="formTitle">Post a Lost Item</h2>
+
+                    <!-- TYPE -->
+                    <div class="type-toggle">
+                        <button type="button" class="type-btn" data-type="lost">Lost Item</button>
+                        <button type="button" class="type-btn active" data-type="found">Found Item</button>
+                    </div>
+
+                    <input type="hidden" id="itemType" value="lost">
+
+                    <!-- ITEM TITLE -->
+                    <div class="form-group">
+                        <label>Item Title</label>
+                        <input type="text" placeholder="e.g., Black Tumbler" id="itemTitle">
+                    </div>
+
+                    <!-- CATEGORY -->
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select id="category">
+                            <option value="">Select a category</option>
+                            <option>Electronics</option>
+                            <option>Personal Items</option>
+                            <option>Documents</option>
+                            <option>Clothing</option>
+                            <option>Accessories</option>
+                            <option>Books</option>
+                            <option>Keys</option>
+                            <option>Bags</option>
+                            <option>Jewelry</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+
+                    <!-- DESCRIPTION -->
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea placeholder="Provide detailed information about the item..."
+                            id="description"></textarea>
+                    </div>
+
+                    <!-- LOCATION & DATE -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label id="locationLabel">Location</label>
+                            <input type="text" id="locationInput" placeholder="Where was it lost?">
+                        </div>
+
+                        <div class="form-group">
+                            <label id="dateLabel">Date Lost</label>
+                            <input type="date" id="dateInput">
+                        </div>
+                    </div>
+
+                    <!-- UPLOAD IMAGE -->
+                    <div class="form-group">
+                        <label>Upload Image</label>
+
+                        <div class="image-upload" id="imageUpload">
+                            <input type="file" id="itemImage" accept="image/png, image/jpeg">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                            <p>Click to upload or drag and drop</p>
+                            <span>PNG, JPG or JPEG (max. 5MB)</span>
+                        </div>
+
+                        <img id="imagePreview" class="image-preview" />
+                    </div>
+
+
+                    <!-- CONTACT -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" placeholder="Email">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Phone (optional)</label>
+                            <input type="text" placeholder="Phone">
+                        </div>
+                    </div>
+
+                    <!-- SUBMIT -->
+                    <button class="submit-btn">🚀 Publish Post</button>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- SETTINGS SECTION -->
+            <div id="settings" class="section">
+
+                <div class="settings-container">
+
+                    <!-- GENERAL SETTINGS -->
+                    <div class="settings-card">
+
+                        <div class="settings-header">
+                            <span class="settings-icon blue">
+                                <i class="fa-solid fa-gear"></i>
+                            </span>
+                            <div>
+                                <h3>General Settings</h3>
+                                <p>System configuration</p>
+                            </div>
+                        </div>
+
+                        <div class="settings-grid">
+
+                            <div class="form-group">
+                                <label>System Name</label>
+                                <input type="text" id="systemName" value="Lost And Found Items">
+                            </div>
+
+                            <div class="form-group">
+                                <label>Time Zone</label>
+                                <select id="timeZone">
+                                    <option value="">Select Time Zone</option>
+                                    <option value="Asia/Manila">Asia / Manila</option>
+                                    <option value="UTC">UTC</option>
+                                </select>
+                            </div>
+
+                        </div>
+
+                        <div class="toggle-row">
+                            <div>
+                                <strong>Public Registration</strong>
+                                <p>Allow users to register for accounts</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="publicRegistration" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+
+                    </div>
+
+                    <!-- NOTIFICATION SETTINGS -->
+                    <div class="settings-card">
+
+                        <div class="settings-header">
+                            <span class="settings-icon green">
+                                <i class="fa-solid fa-bell"></i>
+                            </span>
+                            <div>
+                                <h3>Notification Settings</h3>
+                                <p>Configure email and system notifications</p>
+                            </div>
+                        </div>
+
+                        <div class="toggle-row">
+                            <div>
+                                <strong>New Item Notifications</strong>
+                                <p>Email when new items are reported</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="newItemNotif" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="toggle-row">
+                            <div>
+                                <strong>Match Alerts</strong>
+                                <p>Notify when potential matches are found</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="matchAlerts" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Admin Email</label>
+                            <input type="email" id="adminEmail" value="roseannbaldomaro@gmail.com">
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ITEM VIEW MODAL -->
+            <div class="item-modal" id="itemModal">
+                <div class="item-modal-overlay" id="itemModalOverlay"></div>
+
+                <div class="item-modal-content">
+                    <button class="modal-close" id="closeItemModal">&times;</button>
+
+                    <div class="modal-body">
+                        <!-- LEFT -->
+                        <div class="modal-image">
+                            <img id="modalItemImage" src="" alt="">
+                        </div>
+
+                        <!-- RIGHT -->
+                        <div class="modal-details">
+                            <span class="modal-status" id="modalItemStatus"></span>
+                            <h2 id="modalItemTitle"></h2>
+
+                            <p class="modal-location">
+                                <i class="fa-solid fa-location-dot"></i>
+                                <span id="modalItemLocation"></span>
+                            </p>
+
+                            <p class="modal-desc" id="modalItemDesc"></p>
+
+                            <!-- CLAIM BOX -->
+                            <div class="claim-box">
+                                <h4>Claim This Item</h4>
+                                <textarea placeholder="Describe proof of ownership..."></textarea>
+                                <button class="claim-btn">Submit Claim</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="log" class="section">
+
+        </main>
+
+    </div>
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/dashboard/itemAllData.js"></script>
+    <script src="js/dashboard/itemLostData.js"></script>
+    <script src="js/dashboard/itemFoundData.js"></script>
+    <script src="js/dashboard/itemGraph.js"></script>
+    <script src="js/dashboard/modalViewer.js"></script>
+    <script src="js/dashboard/report.js"></script>
+    <script src="js/dashboard/aside-counter.js"></script>
+    <script src="js/dashboard/settings.js"></script>
+
+    <script src="js/Main/sidebar-Toggle.js"></script>
+
+
+
+
+</body>
+
+</html>

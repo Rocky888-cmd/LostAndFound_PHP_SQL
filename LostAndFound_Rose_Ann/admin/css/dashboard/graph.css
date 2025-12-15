@@ -1,0 +1,39 @@
+/* =====================
+   REPORTS OVERVIEW
+===================== */
+.reports-card {
+  background: #ffffff;
+  margin: 20px;
+  padding: 18px 22px;
+
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+.reports-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.reports-header h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.reports-filter {
+  padding: 6px 10px;
+  font-size: 12px;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  outline: none;
+  background: #f9fafb;
+}
+
+
+.reports-card canvas {
+  width: 100% !important;
+  height: 260px !important;
+}

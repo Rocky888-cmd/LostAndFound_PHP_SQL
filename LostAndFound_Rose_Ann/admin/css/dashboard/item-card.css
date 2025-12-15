@@ -1,0 +1,156 @@
+/* =====================
+   ITEM CARD
+===================== */
+.items-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+  padding: 20px;
+}
+
+.items-list-found {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.item-card {
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  padding: 14px;
+  
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  position: relative;
+  overflow: hidden;
+}
+
+.item-media {
+  position: relative;
+}
+
+.item-image {
+  margin-top: -24px; /* 👈 pulls image upward */
+}
+
+.item-image img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.item-top-overlay {
+  position: relative;
+  z-index: 2;
+}
+
+/* TOP ROW */
+.item-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 6px 0 6px;
+  
+}
+
+
+
+.item-card:hover {
+  box-shadow: 0 8px 22px rgba(0,0,0,0.12);
+  cursor: pointer;
+  animation: bounce-card 0.5s ease;
+}
+
+
+
+.item-status {
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+.item-status.lost {
+  background: #fde2e2;
+  color: #d32f2f;
+}
+
+.item-status.found {
+  background: #e6f7ec;
+  color: #2e7d32;
+}
+
+.item-time {
+  font-size: 11px;
+  padding: 4px 10px;
+  color: #020202;
+  background: #ffffff;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+/* IMAGE */
+.item-image img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+/* INFO */
+.item-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #111;
+}
+
+.item-location {
+  font-size: 12px;
+  color: #555;
+}
+
+.item-location i {
+  margin-right: 4px;
+  color: #1e88e5;
+}
+
+.item-desc {
+  font-size: 13px;
+  color: #666;
+  line-height: 1.4;
+}
+
+/* TAG */
+.item-tag {
+  align-self: flex-start;
+  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: #e3efff;
+  color: #1e88e5;
+  font-weight: 600;
+}
+
+/* FOOTER */
+.item-footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.item-footer img {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.item-footer span {
+  font-size: 12px;
+  color: #444;
+}

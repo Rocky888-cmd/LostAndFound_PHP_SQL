@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Lost & Found | Login</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+
+<body>
+
+    <div class="auth-container">
+
+        <div class="auth-card">
+
+            <!-- LOGO -->
+            <div class="auth-logo">
+                <img src="images/uep-logo.png" alt="Logo">
+            </div>
+
+            <!-- ================= LOGIN FORM ================= -->
+            <!-- <form id="loginForm" class="auth-form active">
+
+      <h2>Login</h2>
+
+      <div class="input-group">
+        <i class="fa-solid fa-envelope"></i>
+        <input type="email" placeholder="Email" required>
+      </div>
+
+      <div class="input-group">
+        <i class="fa-solid fa-lock"></i>
+        <input type="password" placeholder="Password" required>
+        <i class="fa-solid fa-eye toggle-password"></i>
+      </div>
+
+      <div class="form-options">
+        <label>
+          <input type="checkbox"> Remember Me
+        </label>
+        <a href="#">Forgot Password</a>
+      </div>
+
+      <button type="submit" class="btn primary">Login</button>
+
+      <p class="switch-text">
+        Don’t have an account?
+        <span onclick="showRegister()">Create Account</span>
+      </p>
+
+    </form> -->
+            <form id="loginForm" class="auth-form active">
+
+                <h2>Login</h2>
+
+                <div class="input-group">
+                    <i class="fa-solid fa-envelope"></i>
+                    <input type="email" id="loginEmail" placeholder="Email" required>
+                </div>
+
+                <div class="input-group">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="loginPassword" placeholder="Password" required>
+                    <i class="fa-solid fa-eye toggle-password"></i>
+
+
+                </div>
+
+                <div class="form-options">
+                    <label>
+                        <input type="checkbox"> Remember Me
+                    </label>
+                    <a href="#">Forgot Password</a>
+                </div>
+
+                <button type="submit" class="btn primary">Login</button>
+
+                <p class="switch-text">
+                    Don’t have an account?
+                    <span onclick="showRegister()">Create Account</span>
+                </p>
+
+            </form>
+
+
+            <!-- ================= REGISTER FORM ================= -->
+            <!-- <form id="registerForm" class="auth-form">
+
+                <h2>Create Account</h2>
+
+                <div class="input-group">
+                    <i class="fa-solid fa-user"></i>
+                    <input type="text" placeholder="Full Name" required>
+                </div>
+
+                <div class="input-group">
+                    <i class="fa-solid fa-envelope"></i>
+                    <input type="email" placeholder="Email Address" required>
+                </div>
+
+                <div class="input-group">
+                    <i class="fa-solid fa-phone"></i>
+                    <input type="text" placeholder="Phone Number">
+                </div>
+
+                <div class="input-group">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" placeholder="Password" required>
+                </div>
+
+                <label class="terms">
+                    <input type="checkbox" required>
+                    By registering you agree to our
+                    <a href="#">Terms & Conditions</a>
+                </label>
+
+                <button type="submit" class="btn primary">Create Account</button>
+
+                <p class="switch-text">
+                    Already have an account?
+                    <span onclick="showLogin()">Login</span>
+                </p>
+
+            </form> -->
+            <form id="registerForm" class="auth-form">
+
+                <h2>Create Account</h2>
+
+                <div class="input-group">
+                    <i class="fa-solid fa-user"></i>
+                    <input type="text" id="regFullName" placeholder="Full Name" required>
+                </div>
+
+                <div class="input-group">
+                    <i class="fa-solid fa-envelope"></i>
+                    <input type="email" id="regEmail" placeholder="Email Address" required>
+                </div>
+
+                <div class="input-group">
+                    <i class="fa-solid fa-phone"></i>
+                    <input type="text" id="regPhone" placeholder="Phone Number">
+                </div>
+
+                <div class="input-group">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="regPassword" placeholder="Password" required>
+                </div>
+
+                <label class="terms">
+                    <input type="checkbox" required>
+                    By registering you agree to our
+                    <a href="#">Terms & Conditions</a>
+                </label>
+
+                <button type="submit" class="btn primary">Create Account</button>
+
+                <p class="switch-text">
+                    Already have an account?
+                    <span onclick="showLogin()">Login</span>
+                </p>
+            </form>
+
+
+        </div>
+
+    </div>
+
+    <script src="js/auth.js"></script>
+</body>
+
+</html>

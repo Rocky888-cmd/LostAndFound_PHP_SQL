@@ -1,0 +1,182 @@
+.menu-list {
+    list-style: none;
+    padding: 10px;
+    display: flex;
+    /* REQUIRED */
+    flex-direction: column;
+    /* vertical list */
+    gap: 12px;
+    /* space between items */
+    height: 100%;
+    /* REQUIRED */
+
+    flex: 1;
+    /* ✅ TAKE REMAINING SPACE */
+    overflow-y: auto;
+    /* ✅ SCROLL ONLY IF NEEDED */
+
+
+}
+
+/* Push bottom menu to the bottom */
+.menu-bottom {
+    margin-top: auto;
+    /* MAGIC LINE */
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    border-top: 1px solid #ddd; /* visual separation */
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    /* space only between icon and text */
+}
+
+.menu-text {
+    display: inline-flex;
+    align-items: center;
+    gap: 0;
+    /* NO SPACE between title and count */
+}
+
+.menu-title {
+    display: inline-block;
+    transition: transform 0.25s ease;
+}
+
+/* when hovering the whole menu item */
+.menu-item:hover .menu-title {
+    transform: translateX(-6px);
+}
+
+
+
+.menu-item:hover .menu-count1 {
+    cursor: pointer;
+    animation: bounce 0.5s ease;
+}
+
+.menu-item:hover .menu-count2 {
+    cursor: pointer;
+    animation: bounce 0.5s ease;
+}
+
+.menu-item:hover .menu-count3 {
+    cursor: pointer;
+    animation: bounce 0.5s ease;
+}
+
+.menu-item:hover .menu-count4 {
+    cursor: pointer;
+    animation: bounce 0.5s ease;
+}
+
+.menu-item:hover .menu-count5 {
+    cursor: pointer;
+    animation: bounce 0.5s ease;
+}
+
+
+
+.menu-icon {
+    font-size: 20px;
+    width: 24px;
+    text-align: center;
+}
+
+.menu-title {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.menu-count1 {
+    background: #fde2e2;
+    color: #d32f2f;
+
+    margin-left: 30px;
+    /* tiny controlled spacing (optional) */
+    padding: 5px 10px;
+
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1;
+}
+
+.menu-count2 {
+    background: #c0fcb1;
+    /* light red background */
+    color: #24770f;
+
+    padding: 5px 10px;
+    /* top/bottom 5px, left/right 10px */
+
+    /* red text */
+    border-radius: 10px;
+    /* rounded corners */
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1;
+    margin-left: 30px;
+    /* tiny controlled spacing (optional) */
+    padding: 5px 10px;
+
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1;
+}
+
+.menu-count3 {
+    padding: 5px 10px;
+    /* top/bottom 5px, left/right 10px */
+    background: #fdff93;
+    /* light red background */
+    color: #ada312;
+    /* red text */
+    border-radius: 10px;
+    /* rounded corners */
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1;
+
+    margin-left: 30px;
+    /* tiny controlled spacing (optional) */
+
+}
+
+.menu-count4 {
+    padding: 5px 10px;
+    /* top/bottom 5px, left/right 10px */
+    background: #ffbcac;
+    /* light red background */
+    color: #fd3300;
+    /* red text */
+    margin-left: 30px;
+    /* tiny controlled spacing (optional) */
+    border-radius: 10px;
+    /* rounded corners */
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1;
+}
+
+.menu-count5 {
+    padding: 5px 10px;
+    /* top/bottom 5px, left/right 10px */
+    background: #a7ff9f;
+    /* light red background */
+    color: #2b854d;
+    /* red text */
+    margin-left: 30px;
+    /* tiny controlled spacing (optional) */
+    border-radius: 10px;
+    /* rounded corners */
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1;
+}

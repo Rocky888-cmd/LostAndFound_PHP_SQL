@@ -1,0 +1,70 @@
+[
+  {
+    "claimId": "CLM-001",
+    "itemId": 1734240000000,
+    "status": "pending",
+    "claimTime": 1734243600000,
+
+    "claimant": {
+      "studentID": "2021-00123",
+      "profileUrl": "https://randomuser.me/api/portraits/women/44.jpg",
+      "fullName": "Sarah Abunales",
+      "course": "BSIT",
+      "year": "3rd Year",
+      "section": "A",
+      "address": "Catarman, Northern Samar",
+      "birthdate": "12/10/1994"
+    }
+  },
+  {
+    "claimId": "CLM-002",
+    "itemId": 1734241800000,
+    "status": "pending",
+    "claimTime": 1734241800000,
+
+    "claimant": {
+      "studentID": "2020-00456",
+      "profileUrl": "https://randomuser.me/api/portraits/men/32.jpg",
+      "fullName": "Mark Villanueva",
+      "course": "BSCS",
+      "year": "4th Year",
+      "section": "B",
+      "address": "Allen, Northern Samar",
+      "birthdate": "08/21/1993"
+    }
+  },
+  {
+    "claimId": "CLM-003",
+    "itemId": 1734239200000,
+    "status": "pending",
+    "claimTime": 1734239200000,
+
+    "claimant": {
+      "studentID": "2022-00789",
+      "profileUrl": "https://randomuser.me/api/portraits/women/65.jpg",
+      "fullName": "Janelle Cruz",
+      "course": "BSA",
+      "year": "2nd Year",
+      "section": "C",
+      "address": "Laoang, Northern Samar",
+      "birthdate": "03/18/2001"
+    }
+  },
+  {
+    "claimId": "CLM-004",
+    "itemId": 1734067200000,
+    "status": "pending",
+    "claimTime": 1734067200000,
+
+    "claimant": {
+      "studentID": "2019-00987",
+      "profileUrl": "https://randomuser.me/api/portraits/men/41.jpg",
+      "fullName": "Leo Ramirez",
+      "course": "BSME",
+      "year": "5th Year",
+      "section": "A",
+      "address": "Calbayog City",
+      "birthdate": "11/02/1992"
+    }
+  }
+]

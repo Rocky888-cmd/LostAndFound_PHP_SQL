@@ -1,0 +1,34 @@
+/* =====================
+   MAIN CONTENT
+===================== */
+.main {
+    flex: 1;
+    background: var(--light-gray);
+}
+
+/* =====================
+   SECTIONS
+===================== */
+.section {
+    display: none;
+}
+
+.section.active {
+    display: block;
+}
+
+.section h1 {
+    color: var(--blue);
+    margin-bottom: 10px;
+}
+
+.section p {
+    color: var(--text-dark);
+}
+
+/* =====================
+   NAV HEIGHT = SIDEBAR HEIGHT
+===================== */
+.nav-wrapper {
+    height: 100%;
+}
